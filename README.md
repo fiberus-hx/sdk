@@ -2,7 +2,7 @@
 
 Fiberus is a fiber-based C/C++ runtime for Haxe multiprocessing. All concurrency runs on lightweight fibers (user-mode coroutines), async I/O (`io_uring` on Linux, `kqueue` on macOS, `IOCP` on Windows), with a lock-free work-stealing scheduler and an integrated generational garbage collector (Fibrix).
 
-These releases contain our precompiled [Haxe-Compiler fork](https://github.com/fiberus-hx/haxe/tree/fiberus) with the fiberus codegen, as well as the src for the runtime as haxelib. The setup installs into a local folder (e.g. `~/.fiberus` on linux) in order to not mess with your existing Haxe installs. All you need to do is add/remove the folder from your PATH to switch back and forth. See the install scripts.
+The releases contain our precompiled [Haxe-Compiler fork](https://github.com/fiberus-hx/haxe/tree/fiberus) with the fiberus codegen, as well as the src for the runtime as haxelib. The setup installs into a local folder (e.g. `~/.fiberus` on linux) in order to not mess with your existing Haxe installs. All you need to do is add/remove the folder from your PATH to switch back and forth. See the install scripts.
 
 ## Prerequisites
 
