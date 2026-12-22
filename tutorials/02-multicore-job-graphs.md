@@ -116,7 +116,11 @@ class Main {
 }
 ```
 
-Try changing `Fiber.createWorkers(3)` to `0` and comparing the timing! Notice the secret sauce too: every fiber counts into a local variable and writes once to its own `partialCounts[chunkIdx]` slot. Zero locks, zero atomic traffic on the hot loop.
+Try changing `Fiber.createWorkers(3)` to `0` and comparing the timing!
+
+Notice why we sliced the range into **16 chunks** even though we only have **4 carriers**: bigger numbers take longer to test for primality than small ones, so the last chunks are heavier than the first. Because fibers are so cheap, you can freely split work into *more chunks than CPU cores* and let the work-stealing scheduler automatically hand leftover chunks to whichever carrier finishes early — no manual thread pool required.
+
+*(Side note: writing each fiber's result once to its own `partialCounts[chunkIdx]` slot is a classic general parallel-programming habit — same as with OS threads — to avoid locking or hammering an atomic counter inside the inner loop.)*
 
 ---
 
